@@ -4,7 +4,10 @@ version = "1.0.0"
 dependencies = [
     "fastapi",
     "uvicorn",
+    "aiogram",
+    "aiosqlite",
     "python-dotenv"
 ]
+
 [tool.vercel]
 entrypoint = "main:app"
