@@ -1,0 +1,8 @@
+[project]
+name = "black-market"
+version = "1.0.0"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "python-dotenv"
+]
