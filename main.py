@@ -1,4 +1,6 @@
 import os
+from fastapi.responses import FileResponse
+from pathlib import Path
 import hmac
 import hashlib
 import json
@@ -60,16 +62,12 @@ def verify_telegram_data(init_data: str):
     if not hmac.compare_digest(calculated_hash, received_hash):
         raise HTTPException(status_code=401, detail="Неверная подпись")
 
-    user_data = json.loads(data.get("user", "{}"))
+    user_data = json.loads(data.get("user", "
     return user_data
 
 @app.get("/")
 def home():
-    return {
-        "project": "BLACK MARKET",
-        "status": "online",
-        "message": "Server is working!"
-    }
+return FileResponse(str(Path(file).parent / "index.html"))
 
 @app.get("/health")
 def health():
