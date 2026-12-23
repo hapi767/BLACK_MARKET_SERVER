@@ -75,7 +75,7 @@ def home():
 def health():
     return {"status": "ok"}
 
-"/auth/telegram"
+@app.post("/auth/telegram")
 def telegram_auth(x_telegram_init_data: str = Header(default=None)):
     if not x_telegram_init_data:
         raise HTTPException(status_code=400, detail="Нет данных Telegram")
